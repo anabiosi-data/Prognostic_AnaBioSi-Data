@@ -37,9 +37,18 @@ token**; self-attention then fuses both modalities (token-level cross-modal fusi
 ├── experiments/                # Reproduces the paper's validation analyses
 │   ├── MM-ViT16_ablation_study.ipynb      # Fusion ablation across modalities
 │   ├── MM-ViT16_leave_one_tumor_out.ipynb # Leave-one-tumor-model-out generalization
-│   └── Model_Comparison.ipynb             # Cross-architecture comparison
+│   ├── Model_Comparison.ipynb             # Cross-architecture comparison (figures)
+│   └── model_comparison/                  # Matched-seed retraining + paired statistics
+│       ├── Model_Comparison_training.ipynb    # Trains all 6 architectures on one shared split
+│       └── Model_Comparison_statistics.ipynb  # DeLong / paired bootstrap comparison
 ├── baselines/
 │   └── stiffness_only_logistic_regression.py   # Stiffness-only (kPa) baseline
+├── clinical_ketotifen/         # MM-ViT16 applied to the ketotifen clinical SWE study
+│   ├── 01_predictions_by_group_and_timepoint.ipynb   # Main analysis per arm and time point
+│   ├── 02_swe_patient_BOC_image_plus_kPa.ipynb       # One image per patient, image + kPa
+│   ├── 03_mid_treatment_image_only_and_kPa_check.ipynb
+│   ├── boc_lib.py                                     # Model loading + preprocessing helpers
+│   └── README.md
 ├── requirements.txt
 └── README.md
 ```
@@ -88,6 +97,8 @@ The stiffness-only script reads `KPA_EXCEL` from the environment
 | Fusion ablation (image-only, token-removed, shuffled, late-fusion, stiffness-only) | `experiments/MM-ViT16_ablation_study.ipynb` |
 | Leave-one-tumor-model-out generalization | `experiments/MM-ViT16_leave_one_tumor_out.ipynb` |
 | Stiffness-only baseline | `baselines/stiffness_only_logistic_regression.py` |
+| Cross-architecture comparison (matched seeds, paired tests) | `experiments/model_comparison/` |
+| Clinical application (ketotifen sarcoma study, vs RECIST 1.1) | `clinical_ketotifen/` (see its README; patient data not included) |
 
 Each experiment notebook saves per-run metrics, per-image predictions, training
 histories, trained models, split manifests, and figures under a local results
